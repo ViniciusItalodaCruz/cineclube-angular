@@ -2,8 +2,7 @@ import { LucideHeart } from '@lucide/angular';
 import { Component, computed, inject, input } from '@angular/core';
 
 import { Button } from '@/shared/ui/components/button/button';
-import { FavoritesStore } from '@/domains/favorites/stores/favorites.store';
-import { createFavoriteMovie } from '@/domains/favorites/factories/favorite-movie.factory';
+import { FavoritesStore, toFavoriteMovie } from '@entities/favorite';
 
 @Component({
   imports: [LucideHeart, Button],
@@ -23,7 +22,7 @@ export class MovieHeader {
   readonly isFavorite = computed(() => this.favoritesStore.isFavorite(this.id()));
 
   toggleFavorite(): void {
-    const movie = createFavoriteMovie({
+    const movie = toFavoriteMovie({
       id: this.id(),
       title: this.title(),
       poster_path: this.posterPath(),

@@ -1,6 +1,6 @@
 import { FavoriteMovie, FavoriteMovieSource } from '../models/favorite-movie.model';
 
-export function createFavoriteMovie(movie: FavoriteMovieSource): FavoriteMovie {
+export function toFavoriteMovie(movie: FavoriteMovieSource): FavoriteMovie {
   return {
     id: movie.id,
     title: movie.title,

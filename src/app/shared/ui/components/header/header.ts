@@ -5,8 +5,8 @@ import { afterNextRender, Component, signal, inject } from '@angular/core';
 import { Link } from '../link/link';
 import { Logo } from '../logo/logo';
 import { STORAGE_KEYS } from '@constants/storage';
+import { FavoritesStore } from '@entities/favorite';
 import { InputSearch } from '../input-search/input-search';
-import { FavoritesStore } from '@/domains/favorites/stores/favorites.store';
 
 @Component({
   imports: [InputSearch, Link, LucideHeart, LucideMoon, LucideSun, Logo, RouterLink],
