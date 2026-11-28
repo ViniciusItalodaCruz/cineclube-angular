@@ -2,7 +2,7 @@ import { Router } from '@angular/router';
 import { LucideSearch } from '@lucide/angular';
 import { Component, inject } from '@angular/core';
 
-import { Button } from '@components/button/button';
+import { Button } from '@shared/ui/components';
 
 @Component({
   imports: [Button, LucideSearch],

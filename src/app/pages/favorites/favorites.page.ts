@@ -2,8 +2,8 @@ import { RouterLink } from '@angular/router';
 import { LucideHeart } from '@lucide/angular';
 import { Component, inject } from '@angular/core';
 
-import { Link } from '@/shared/ui/components/link/link';
-import { MovieCard } from '@/shared/ui/components/movie-card/movie-card';
+import { Link } from '@shared/ui/components';
+import { MovieCard } from '@entities/movie';
 import { FavoritesStore } from '@entities/favorite';
 @Component({
   imports: [LucideHeart, RouterLink, Link, MovieCard],

@@ -1,7 +1,7 @@
 import { Component, computed, input, linkedSignal } from '@angular/core';
 
+import { MovieCard } from '@entities/movie';
 import { Movie } from '@/entities/movie/models/movie.model';
-import { MovieCard } from '@components/movie-card/movie-card';
 
 const MAX_VISIBLE_MOVIES = 5;
 const INITIAL_START_INDEX = 0;

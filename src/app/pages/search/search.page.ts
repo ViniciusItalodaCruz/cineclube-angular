@@ -3,10 +3,9 @@ import { Component, inject } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { distinctUntilChanged, map, of, switchMap, startWith, catchError, Observable } from 'rxjs';
 
-import { MoviesService } from '@entities/movie';
+import { MoviesService, MovieCard } from '@entities/movie';
 import type { SearchState } from '@features/search';
-import { Pagination } from '@components/pagination/pagination';
-import { MovieCard } from '@/shared/ui/components/movie-card/movie-card';
+import { Pagination } from '@shared/ui/components';
 
 @Component({
   imports: [AsyncPipe, MovieCard, Pagination],

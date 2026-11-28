@@ -4,8 +4,8 @@ import { afterNextRender, Component, signal, inject } from '@angular/core';
 
 import { STORAGE_KEYS } from '@constants/storage';
 import { FavoritesStore } from '@entities/favorite';
-import { Link, Logo, InputSearch } from '@shared/ui/components';
-
+import { Link, Logo } from '@shared/ui/components';
+import { InputSearch } from '@features/search';
 @Component({
   imports: [InputSearch, Link, LucideHeart, LucideMoon, LucideSun, Logo, RouterLink],
   selector: 'app-header',
