@@ -40,17 +40,17 @@
           role="group"
           aria-label="Controles do carrossel"
         >
-          @for (item of slides(); track item.id; let i = $index) {
+          @for (movieSlide of slides(); track movieSlide.id; let slideIndex = $index) {
             <button
               type="button"
               class="grid size-11 place-items-center cursor-pointer rounded-full focus-visible:outline-2 focus-visible:outline-white"
-              [attr.aria-label]="'Exibir ' + item.title"
-              [attr.aria-current]="activeIndex() === i ? 'true' : null"
-              (click)="selectSlide(i)"
+              [attr.aria-label]="'Exibir ' + movieSlide.title"
+              [attr.aria-current]="activeSlideIndex() === slideIndex ? 'true' : null"
+              (click)="selectSlide(slideIndex)"
             >
               <span
                 class="h-2.5 rounded-full"
-                [class]="activeIndex() === i ? 'w-7 bg-white' : 'w-2.5 bg-white/50'"
+                [class]="activeSlideIndex() === slideIndex ? 'w-7 bg-white' : 'w-2.5 bg-white/50'"
                 aria-hidden="true"
               ></span>
             </button>

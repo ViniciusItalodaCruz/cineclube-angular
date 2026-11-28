@@ -2,10 +2,9 @@ import { forkJoin, map } from 'rxjs';
 import { AsyncPipe } from '@angular/common';
 import { Component, inject } from '@angular/core';
 
-import { createTrendingSlides } from '@features/home';
 import { Loading, MovieRow } from '@shared/ui/components';
+import { createTrendingSlides, HeroSlider } from '@features/home';
 import { MoviesService, createMovieRowItems } from '@entities/movie';
-import { HeroSlider } from '@domains/home/components/hero-slider/hero-slider';
 
 @Component({
   imports: [AsyncPipe, HeroSlider, MovieRow, Loading],
