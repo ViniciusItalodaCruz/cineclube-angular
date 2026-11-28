@@ -1,12 +1,8 @@
-<header
-  class="fixed inset-x-0 top-0 z-50 transition-colors duration-200"
-  [class.bg-zinc-900/50]="isScrolled()"
-  [class.backdrop-blur-sm]="isScrolled()"
->
+<header class="fixed inset-x-0 top-0 z-50 bg-zinc-900/50 backdrop-blur-sm">
   <div
     class="container mx-auto grid w-full grid-cols-[1fr_auto] items-center gap-3 px-4 py-3 md:grid-cols-[auto_minmax(0,1fr)_auto] md:h-16 md:py-0"
   >
-    <app-logo [className]="isScrolled() ? 'text-white' : 'text-zinc-900 dark:text-white'" />
+    <app-logo className="text-white" />
 
     <app-input-search
       class="col-span-2 row-start-2 block w-full min-w-0 md:col-span-1 md:row-start-1 md:max-w-sm"
