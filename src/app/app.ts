@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { Footer, Header } from '@shared/ui/components';
+import { Footer, Header } from '@/layout';
 
 @Component({
   imports: [RouterOutlet, Header, Footer],
