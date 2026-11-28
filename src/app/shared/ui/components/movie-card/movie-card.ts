@@ -2,7 +2,7 @@ import { RouterLink } from '@angular/router';
 import { Component, input, output } from '@angular/core';
 import { LucideFilm, LucideTrash } from '@lucide/angular';
 
-import { Movie } from '@/domains/movies/models/movie.types';
+import { Movie } from '@/entities/movie/models/movie.model';
 
 @Component({
   imports: [RouterLink, LucideFilm, LucideTrash],

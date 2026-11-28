@@ -2,26 +2,20 @@ import { map, Observable } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 
-import type { MovieDetails } from '@entities/movie';
-import type { Movie, TrendingMovie } from '../models/movie.types';
-import { createMovieRowItems } from '../factories/movie-row-item.factory';
-
-interface TrendingMoviesResponse {
-  results: TrendingMovie[];
-}
-
-export interface SearchMoviesResponse {
-  page: number;
-  totalPages: number;
-  totalResults: number;
-  results: Movie[];
-}
+import type {
+  Movie,
+  MovieDetails,
+  TrendingMovie,
+  SearchMoviesResponse,
+  TrendingMoviesResponse,
+} from '@entities/movie';
+import { createMovieRowItems } from '@entities/movie';
 
 @Injectable({ providedIn: 'root' })
 export class MoviesService {
   private readonly http = inject(HttpClient);
 
-  getTrendingMovies() {
+  getTrendingMovies(): Observable<TrendingMovie[]> {
     return this.http
       .get<TrendingMoviesResponse>('/api/movies/trending')
       .pipe(map(({ results }) => results));

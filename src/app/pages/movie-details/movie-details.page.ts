@@ -1,11 +1,11 @@
-import { Component, inject } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
 import { AsyncPipe } from '@angular/common';
+import { ActivatedRoute } from '@angular/router';
+import { Component, inject } from '@angular/core';
 import { distinctUntilChanged, map, switchMap } from 'rxjs';
 
+import { MoviesService } from '@entities/movie';
 import { Loading } from '@/shared/ui/components';
 import { InfoSection } from '@/domains/details/components';
-import { MoviesService } from '@/domains/movies/services/movies.service';
 
 @Component({
   selector: 'app-movie-details',

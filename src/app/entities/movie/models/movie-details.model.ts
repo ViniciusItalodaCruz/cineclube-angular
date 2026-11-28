@@ -1,5 +1,3 @@
-import type { Genre } from './genre.model';
-
 export interface MovieDetails {
   id: number;
   adult: boolean;
@@ -47,6 +45,11 @@ export interface ProductionCompany {
   name: string;
   logo_path: string | null;
   origin_country: string;
+}
+
+export interface Genre {
+  id: number;
+  name: string;
 }
 
 export interface ProductionCountry {

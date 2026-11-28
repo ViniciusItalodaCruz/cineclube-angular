@@ -19,7 +19,8 @@
       "@domains/*": ["./src/app/domains/*"],
       "@components/*": ["./src/app/shared/ui/components/*"],
       "@constants/*": ["./src/app/shared/constants/*"],
-      "@entities/*": ["./src/app/entities/*"]
+      "@entities/*": ["./src/app/entities/*"],
+      "@features/*": ["./src/app/features/*"]
     }
   },
   "angularCompilerOptions": {

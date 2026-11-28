@@ -1,4 +1,4 @@
-import { SearchMoviesResponse } from '../services/movies.service';
+import type { SearchMoviesResponse } from '@entities/movie';
 
 export type SearchState =
   | { status: 'idle' }

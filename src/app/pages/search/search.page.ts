@@ -3,9 +3,9 @@ import { Component, inject } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { distinctUntilChanged, map, of, switchMap, startWith, catchError, Observable } from 'rxjs';
 
+import { MoviesService } from '@entities/movie';
+import type { SearchState } from '@features/search';
 import { Pagination } from '@components/pagination/pagination';
-import { MoviesService } from '@/domains/movies/services/movies.service';
-import { SearchState } from '@/domains/movies/models/search-state.types';
 import { MovieCard } from '@/shared/ui/components/movie-card/movie-card';
 
 @Component({

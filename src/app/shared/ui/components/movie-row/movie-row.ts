@@ -1,6 +1,6 @@
 import { Component, computed, input, linkedSignal } from '@angular/core';
 
-import { Movie } from '@/domains/movies/models/movie.types';
+import { Movie } from '@/entities/movie/models/movie.model';
 import { MovieCard } from '@components/movie-card/movie-card';
 
 const MAX_VISIBLE_MOVIES = 5;

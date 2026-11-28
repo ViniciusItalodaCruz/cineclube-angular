@@ -2,8 +2,8 @@ import { forkJoin } from 'rxjs';
 import { AsyncPipe } from '@angular/common';
 import { Component, inject } from '@angular/core';
 
+import { MoviesService } from '@entities/movie';
 import { Loading, MovieRow } from '@shared/ui/components';
-import { MoviesService } from '@/domains/movies/services/movies.service';
 import { HeroSlider } from '@domains/home/components/hero-slider/hero-slider';
 
 @Component({

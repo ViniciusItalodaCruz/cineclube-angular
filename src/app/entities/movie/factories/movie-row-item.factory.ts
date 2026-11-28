@@ -1,4 +1,4 @@
-import type { Movie, TrendingMovie } from '../models/movie.types';
+import type { Movie, TrendingMovie } from '@entities/movie';
 
 export function createMovieRowItems(movies: readonly TrendingMovie[]): Movie[] {
   return movies.map(({ id, title, poster_path }) => ({
