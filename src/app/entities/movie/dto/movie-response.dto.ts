@@ -1,4 +1,4 @@
-import type { Movie, TrendingMovie } from '@entities/movie';
+import type { Movie, TrendingMovie } from '../models/movie.model';
 
 export interface TrendingMoviesResponse {
   results: TrendingMovie[];

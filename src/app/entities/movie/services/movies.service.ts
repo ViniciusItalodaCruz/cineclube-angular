@@ -2,15 +2,9 @@ import { map, Observable } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 
-import type {
-  Movie,
-  MovieDetails,
-  TrendingMovie,
-  SearchMoviesResponse,
-  TrendingMoviesResponse,
-} from '@entities/movie';
-import { createMovieRowItems } from '@entities/movie';
-
+import type { MovieDetails } from '../models/movie-details.model';
+import type { Movie, TrendingMovie } from '../models/movie.model';
+import type { SearchMoviesResponse, TrendingMoviesResponse } from '../dto/movie-response.dto';
 @Injectable({ providedIn: 'root' })
 export class MoviesService {
   private readonly http = inject(HttpClient);
@@ -19,26 +13,6 @@ export class MoviesService {
     return this.http
       .get<TrendingMoviesResponse>('/api/movies/trending')
       .pipe(map(({ results }) => results));
-  }
-
-  getTrendingCards(): Observable<Movie[]> {
-    return this.getTrendingMovies().pipe(map(createMovieRowItems));
-  }
-
-  getTrendingSlides() {
-    return this.getTrendingMovies().pipe(
-      map((movies) =>
-        movies
-          .filter((movie) => !!movie.backdrop_path)
-          .slice(0, 5)
-          .map((movie) => ({
-            id: movie.id,
-            title: movie.title,
-            overview: movie.overview,
-            backdropUrl: `https://image.tmdb.org/t/p/w1280${movie.backdrop_path}`,
-          })),
-      ),
-    );
   }
 
   getNowPlayingMovies(): Observable<Movie[]> {

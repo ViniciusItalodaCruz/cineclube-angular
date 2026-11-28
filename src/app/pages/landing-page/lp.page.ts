@@ -1,9 +1,10 @@
-import { forkJoin } from 'rxjs';
+import { forkJoin, map } from 'rxjs';
 import { AsyncPipe } from '@angular/common';
 import { Component, inject } from '@angular/core';
 
-import { MoviesService } from '@entities/movie';
+import { createTrendingSlides } from '@features/home';
 import { Loading, MovieRow } from '@shared/ui/components';
+import { MoviesService, createMovieRowItems } from '@entities/movie';
 import { HeroSlider } from '@domains/home/components/hero-slider/hero-slider';
 
 @Component({
@@ -15,8 +16,13 @@ export class LandingPage {
   private readonly moviesService = inject(MoviesService);
 
   readonly pageData$ = forkJoin({
-    slides: this.moviesService.getTrendingSlides(),
-    movieCards: this.moviesService.getTrendingCards(),
+    trendingMovies: this.moviesService.getTrendingMovies(),
     nowPlayingMovies: this.moviesService.getNowPlayingMovies(),
-  });
+  }).pipe(
+    map(({ trendingMovies, nowPlayingMovies }) => ({
+      slides: createTrendingSlides(trendingMovies),
+      movieCards: createMovieRowItems(trendingMovies),
+      nowPlayingMovies,
+    })),
+  );
 }
