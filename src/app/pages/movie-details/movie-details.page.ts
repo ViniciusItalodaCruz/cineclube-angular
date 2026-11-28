@@ -5,7 +5,7 @@ import { distinctUntilChanged, map, switchMap } from 'rxjs';
 
 import { MoviesService } from '@entities/movie';
 import { Loading } from '@/shared/ui/components';
-import { InfoSection } from '@/domains/details/components';
+import { InfoSection } from '@features/details';
 
 @Component({
   selector: 'app-movie-details',
