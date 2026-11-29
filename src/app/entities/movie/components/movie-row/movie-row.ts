@@ -21,10 +21,10 @@ export class MovieRow {
   protected readonly Direction = Direction;
   readonly title = input.required<string>();
   readonly movies = input.required<readonly Movie[]>();
-  readonly hasMovies = computed(() => this.movies().length > MIN_MOVIES_COUNT);
+  readonly hasMovies = computed(() => this.movies().length > 0);
   readonly hasMoreThanTwoMovies = computed(() => this.movies().length > MIN_MOVIES_COUNT);
+  readonly hasMoreThanThreeMovies = computed(() => this.movies().length > 3);
   readonly hasMoreThanFiveMovies = computed(() => this.movies().length > MAX_VISIBLE_MOVIES);
-  readonly hasMoreThanThreeMovies = computed(() => this.movies().length > MIN_MOVIES_COUNT);
 
   private readonly startIndex = linkedSignal({
     source: this.movies,
