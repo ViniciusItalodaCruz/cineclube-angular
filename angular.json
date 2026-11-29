@@ -77,7 +77,10 @@
           "options": {
             "runner": "vitest",
             "tsConfig": "tsconfig.spec.json",
-            "runnerConfig": "vitest.config.ts"
+            "runnerConfig": "vitest.config.mts",
+            "coverageReporters": ["text", "html", "lcov"],
+            "coverageInclude": ["src/app/**/*.ts"],
+            "coverageExclude": ["**/*.spec.ts", "**/*.test.ts", "**/*.d.ts"]
           }
         },
         "lint": {
