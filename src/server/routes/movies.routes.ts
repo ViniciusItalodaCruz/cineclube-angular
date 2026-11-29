@@ -1,7 +1,7 @@
 import { Router } from 'express';
 
 import { tmdbFetch } from '../services/tmdb.service';
-import { Movie, TmdbMovie, TmdbMoviesResponse } from '../types/tmdb.types';
+import type { Movie, TmdbMovie, TmdbMoviesResponse } from '../types/tmdb.types';
 
 export const moviesRouter = Router();
 
