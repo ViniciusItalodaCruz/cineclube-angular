@@ -1,6 +1,10 @@
 {
   "name": "cineclube",
   "version": "0.0.0",
+  "engines": {
+    "node": ">=24.15.0",
+    "npm": ">=11.12.1"
+  },
   "scripts": {
     "ng": "ng",
     "start": "node --env-file=.env ./node_modules/@angular/cli/bin/ng.js serve",
