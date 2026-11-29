@@ -35,6 +35,11 @@ export class Link {
   class = input<string>('');
 
   protected hostClasses = computed(() => {
-    return cn(BASE_CLASSES, VARIANT_CLASSES[this.variant()], SIZE_CLASSES[this.size()], this.class);
+    return cn(
+      BASE_CLASSES,
+      VARIANT_CLASSES[this.variant()],
+      SIZE_CLASSES[this.size()],
+      this.class(),
+    );
   });
 }

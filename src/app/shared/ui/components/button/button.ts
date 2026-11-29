@@ -1,6 +1,6 @@
 import { booleanAttribute, Component, computed, input } from '@angular/core';
 
-import { cn } from '@shared/utils/cn';
+import { cn } from '@/shared/utils/cn';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'outline';
 export type ButtonSize = 'sm' | 'md' | 'lg';
@@ -35,6 +35,11 @@ export class Button {
   class = input<string>('');
 
   protected hostClasses = computed(() => {
-    return cn(BASE_CLASSES, VARIANT_CLASSES[this.variant()], SIZE_CLASSES[this.size()], this.class);
+    return cn(
+      BASE_CLASSES,
+      VARIANT_CLASSES[this.variant()],
+      SIZE_CLASSES[this.size()],
+      this.class(),
+    );
   });
 }
